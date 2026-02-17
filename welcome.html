@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      text-align: center;
+      margin: 0;
+      padding: 50px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="welcomeMessage"></h2>
+  
+  <button onclick="goToPage('calculator.html')">Calculator</button>
+  <button onclick="goToPage('conversion.html')">Conversion</button>
+  <button onclick="goToPage('simpleinterest.html')">Simple Interest</button>
+  <button onclick="goToPage('ebbill.html')">EB Bill</button>
+   
+   
+   
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const user = params.get("user");
+
+    if (user) {
+      document.getElementById("welcomeMessage").innerText = "Welcome " + user;
+    } else {
+      document.getElementById("welcomeMessage").innerText = "Welcome!";
+    }
+
+    function goToPage(pageName) {
+      window.location = pageName;
+    }
+  </script>
+</body>
+</html>
