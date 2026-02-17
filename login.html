@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 8px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Login Page</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="checkLogin()">Login</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function checkLogin() {
+      var correctUser = "user12";
+      var correctPass = "123456";
+
+      var user = document.getElementById("username").value;
+      var pass = document.getElementById("password").value;
+
+      if (user === correctUser && pass === correctPass) {
+        
+        window.location = "welcome.html";
+      } else {
+        document.getElementById("message").innerHTML = "Invalid credentials";
+        document.getElementById("message").style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
